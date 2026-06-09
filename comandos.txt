@@ -1,0 +1,81 @@
+Ordem cronológica para conduzir a aula:
+ 
+Primeiro, conteúdo teórico para revisão sobre nestjs e comparação com o express
+ 
+Segundo, uso do terminal para a instalação do nest:
+- Vamos abrir a pasta de documentos e a partir dela, abrir o PowerShell
+- Usar o comando "mkdir aulas-nest" (ele criará uma pasta nova)
+- Usar o comando "cd aulas-nest" para entrar na pasta
+- Usar o comando "npx @nestjs/cli new revisao-nest (ele vai criar um novo projeto com nest)
+- Escolher o npm e continuar
+- Usar os comandos "cd revisao-nest" e "npm run start:dev"
+- Testar acessando o http://localhost:3000 no navegador
+- No terminal, usar o comando "code ." para abrir com o VSCode
+ 
+Partindo disso, vamos compreender os arquivos nativos do nest:
+- Abrir a main.ts e compreende-la como a aplicação é criada com nestjs
+- Abrir o app.module e compreende-lo como um organizador (ver o decorator @Module)
+- Entender os termos novos import, export, class, @Module, @Controller, @Injectable
+- Abrir o app.controller e compreende-lo como um receptor de requisições
+- Abrir o app.service e compreende-lo como quem executa a resposta
+ 
+Depois de compreender a estrutura, vamos criar nosso próprio módulo (produtos):
+- Abre um novo terminal (sem fechar o anterior)
+- Rodar o comando "npx nest g module produtos" (ele criará um módulo para os produtos)
+- Abre novamente o app.module e veja as alterações depois da criação do novo módulo
+- Rodar no terminal o comando "npx nest g controller produtos"
+- Rodar no terminal o comando "npx nest g service produtos"
+- Abrir o produtos.module e ver se ele já importou o controller e o service de produtos
+ 
+Agora vamos criar uma estrutura simples:
+- Abrir o produtos.controller
+- Criar a rota GET com retorno de um texto simples
+- Testar no navegador abrir o localhosto com a rota "/produtos"
+- Abrir o produtos.service 
+- Criar a resposta do método "listar()" dentro da classe.
+- Agora, conectar o service no controller
+- No controller, fazer o import do service
+- Depois, criar o constructor para que o controller use nosso service
+- Depois, trocar o return pela chamada do método listar
+ 
+Agora que o GET já funciona, podemos fazer o POST:
+- Abra o procutos.controller
+- Atualiza o import dos decorators
+- Abaixo do @Get, vamos criar o @Post
+- Como retorno, pode ser um texto simples de confirmação por enquanto
+- Testar com o Thunder Client
+ 
+Entender um pouco sobre os DTO, sendo um molde, partindo do POST:
+- Qual produto estamos cadastrando?
+- Nenhum, pois não temos informação, não temos como essa informação precisa chegar
+- Criar manualmente uma pasta chamada DTO (dentro de produtos)
+- Criar um arquivo chamado "criar-produto.dto.ts" e colocar o código la dentro
+- Para usar os DTOS, abrir o controller
+- Atualizar a importação dos decorators (incluir o body)
+- Importar "CriarProdutoDto" do arquivo dto
+- Alterar o POST para que o retorno seja o @body produto: CriarProdutoDto e return produto.
+- Teste usando o Thunder Client com o envio de um produto.
+ 
+Evolução dos DTOS para classes de validação:
+- Rodar no terminal "npm install class-validator class-transformer"
+- Você está instalando duas bibliotecas que o Nest usa para validar os DTOs.
+- Atualizar o arquivo de dto para colocar as validações
+- Testar no Thunder Client antes do ValidationPipe
+- Usar:
+{
+  "nome": 123,
+  "preco": "abc"
+}
+ 
+- Na main.ts
+- Fazer a importação do ValidationPipe na main
+- Testar no Thunder Client com o corpo errado e depois com o corpo certo.
+ 
+DTO = define os dados
+Decorators = criam regras
+ValidationPipe = aplica as regras
+
+
+
+
+LINK GITHUB: https://github.com/FernandaNalon/nestjs-revisao-TII12/tree/main

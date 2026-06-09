@@ -9,13 +9,13 @@
 
 
 
-import { isNotEmpty, IsNotEmpty, isNumber, IsNumber, isString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsString } from "class-validator";
 
 export class CriarProdutoDto{
-    @isString() 
-    @isNotEmpty()
+    @IsString() 
+    @IsNotEmpty()
     nome:string;
     
-    @isNumber()
+    @IsNumber()
     preco:number;
 }
